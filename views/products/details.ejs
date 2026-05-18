@@ -1,0 +1,117 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1><%= product.name %></h1>
+
+  <div>
+    <a href="/products/edit/<%= product._id %>" class="btn btn-warning">Edit</a>
+
+    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+      Delete
+    </button>
+  </div>
+</div>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="card-header">
+    <div class="d-flex justify-content-between">
+      <span>
+        <%= product.inStock ? 'In Stock' : 'Out of Stock' %>
+      </span>
+      <span><%= product.category %></span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+    <div class="row">
+
+      <!-- Left side -->
+      <div class="col-md-8">
+
+        <h5>Description</h5>
+        <p><%= product.description || 'No description available' %></p>
+
+        <h5>Details</h5>
+        <ul class="list-group list-group-flush mb-3">
+
+          <li class="list-group-item d-flex justify-content-between">
+            Price:
+            <%= product.price ? product.price.toFixed(2) : '0.00' %> €
+          </li>
+
+          <li class="list-group-item d-flex justify-content-between">
+            Quantity:
+            <%= product.quantity %>
+          </li>
+
+          <li class="list-group-item d-flex justify-content-between">
+            Created:
+            <%= new Date(product.createdAt).toLocaleString() %>
+          </li>
+
+          <li class="list-group-item d-flex justify-content-between">
+            Updated:
+            <%= new Date(product.updatedAt).toLocaleString() %>
+          </li>
+
+        </ul>
+
+        <!-- Tags -->
+        <% if (product.tags && product.tags.length > 0) { %>
+          <h5>Tags</h5>
+          <div>
+            <% product.tags.forEach(tag => { %>
+              <span class="badge bg-secondary me-1"><%= tag %></span>
+            <% }) %>
+          </div>
+        <% } %>
+
+      </div>
+
+      <!-- Right side -->
+      <div class="col-md-4">
+        <div class="card">
+          <img
+            src="<%= product.imageUrl || '/default-product.jpg' %>"
+            class="card-img-top"
+            alt="<%= product.name %>"
+          >
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="card-footer">
+    <a href="/products" class="btn btn-secondary">Back to list</a>
+  </div>
+
+</div>
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Deletion</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        Are you sure you want to delete "<%= product.name %>"?
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+
+        <form action="/products/<%= product._id %>/delete" method="POST">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
