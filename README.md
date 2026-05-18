@@ -76,6 +76,8 @@ crud-express-mongodb/
 
 ## 🖥️ Exemple d’exécution
 
+https://github.com/user-attachments/assets/65b38a87-0b8e-463d-b0d5-79d690c09040
+
 ---
 
 ## 💡 Concepts pratiqués
